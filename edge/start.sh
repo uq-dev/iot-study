@@ -3,7 +3,7 @@
 set -e
 
 # Check for python 3
-if ! python3 --version &> /dev/null; then
+if ! python3 --version > /dev/null 2>&1; then
   printf "\nERROR: python3 must be installed.\n"
   exit 1
 fi
@@ -19,7 +19,7 @@ if [ ! -d "./venv" ]; then
 fi
 
 # 仮想環境をアクティベート
-source venv/bin/activate
+. venv/bin/activate
 
 # Check to see if root CA file exists, download if not
 if [ ! -f ./root-CA.crt ]; then
@@ -34,7 +34,7 @@ if [ ! -d ./aws-iot-device-sdk-python-v2 ]; then
 fi
 
 # Check to see if AWS Device SDK for Python is already installed in venv, install if not
-if ! python3 -c "import awsiot" &> /dev/null; then
+if ! python3 -c "import awsiot" > /dev/null 2>&1; then
   printf "\nInstalling AWS SDK in venv...\n"
   python3 -m pip install ./aws-iot-device-sdk-python-v2
   result=$?
@@ -49,4 +49,7 @@ fi
 # ここを python3 iot_client.py --endpoint ... などに書き換えてください。
 # -----------------------------------------------------------------------------
 printf "\nRunning sample application (or iot_client.py) in venv...\n"
-python3 aws-iot-device-sdk-python-v2/samples/mqtt/mqtt5_x509.py --endpoint a2h99bg4ihl17v-ats.iot.ap-northeast-1.amazonaws.com --cert led-device-01.cert.pem --key led-device-01.private.key --client_id basicPubSub --topic sdk/test/python --count 0
+# python3 aws-iot-device-sdk-python-v2/samples/mqtt/mqtt5_x509.py --endpoint a2h99bg4ihl17v-ats.iot.ap-northeast-1.amazonaws.com --cert led-device-01.cert.pem --key led-device-01.private.key --client_id basicPubSub --topic sdk/test/python --count 0
+python3 iot_client.py --endpoint a2h99bg4ihl17v-ats.iot.ap-northeast-1.amazonaws.com --cert led-device-01.cert.pem --key led-device-01.private.key --root-ca root-CA.crt --client-id led-device-01
+
+

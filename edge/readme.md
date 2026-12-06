@@ -16,6 +16,7 @@ python3 irrp.py -r -g18 -f codes.json rayair:on --no-confirm --post 130
 
 ```
 python3 irrp.py -p -g22 -f codes.json light:on
+python3 irrp.py -p -g22 -f codes.json light:off
 ```
 
 ### iot_client.py

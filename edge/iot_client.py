@@ -9,7 +9,7 @@ from awsiot import mqtt_connection_builder
 # 定数設定
 GPIO_PIN = 22
 CODES_FILE = "codes.json"
-THING_NAME = "mimic-pi"
+THING_NAME = "led-device-01"
 
 def execute_irrp(code_id):
     """
@@ -98,7 +98,7 @@ if __name__ == '__main__':
     parser.add_argument('--cert', required=True, help="Path to device certificate (e.g. mimic-pi.cert.pem)")
     parser.add_argument('--key', required=True, help="Path to private key (e.g. mimic-pi.private.key)")
     parser.add_argument('--root-ca', required=True, help="Path to Root CA certificate (e.g. root-CA.crt)")
-    parser.add_argument('--client-id', default="mimic-pi-client", help="Client ID for MQTT connection")
+    parser.add_argument('--client-id', default="led-device-01", help="Client ID for MQTT connection")
     
     args = parser.parse_args()
 
