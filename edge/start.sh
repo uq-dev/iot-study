@@ -44,6 +44,15 @@ if ! python3 -c "import awsiot" > /dev/null 2>&1; then
   fi
 fi
 
+# Check to see if pigpio is already installed in venv, install if not
+if ! python3 -c "import pigpio" > /dev/null 2>&1; then
+  printf "\nInstalling pigpio in venv...\n"
+  python3 -m pip install pigpio || {
+    printf "\nERROR: Failed to install pigpio.\n"
+    exit 1
+  }
+fi
+
 # -----------------------------------------------------------------------------
 # 実際の実行スクリプト。本来の iot_client.py を実行したい場合は、
 # ここを python3 iot_client.py --endpoint ... などに書き換えてください。

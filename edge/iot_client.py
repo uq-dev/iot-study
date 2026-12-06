@@ -95,8 +95,8 @@ def update_shadow_reported(reported_state):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Edge IoT Shadow Client")
     parser.add_argument('--endpoint', required=True, help="AWS IoT Core Endpoint URL (e.g. xxxxxxx-ats.iot.ap-northeast-1.amazonaws.com)")
-    parser.add_argument('--cert', required=True, help="Path to device certificate (e.g. mimic-pi.cert.pem)")
-    parser.add_argument('--key', required=True, help="Path to private key (e.g. mimic-pi.private.key)")
+    parser.add_argument('--cert', required=True, help="Path to device certificate (e.g. led-device-01.cert.pem)")
+    parser.add_argument('--key', required=True, help="Path to private key (e.g. led-device-01.private.key)")
     parser.add_argument('--root-ca', required=True, help="Path to Root CA certificate (e.g. root-CA.crt)")
     parser.add_argument('--client-id', default="led-device-01", help="Client ID for MQTT connection")
     

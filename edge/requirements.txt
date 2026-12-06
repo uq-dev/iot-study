@@ -1,1 +1,2 @@
 awsiotsdk>=1.11.0
+pigpio>=1.78
