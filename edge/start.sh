@@ -50,6 +50,6 @@ fi
 # -----------------------------------------------------------------------------
 printf "\nRunning sample application (or iot_client.py) in venv...\n"
 # python3 aws-iot-device-sdk-python-v2/samples/mqtt/mqtt5_x509.py --endpoint a2h99bg4ihl17v-ats.iot.ap-northeast-1.amazonaws.com --cert led-device-01.cert.pem --key led-device-01.private.key --client_id basicPubSub --topic sdk/test/python --count 0
-python3 edge/iot_client.py --endpoint a2h99bg4ihl17v-ats.iot.ap-northeast-1.amazonaws.com --cert led-device-01.cert.pem --key led-device-01.private.key --root-ca root-CA.crt --client-id led-device-01
+python3 iot_client.py --endpoint a2h99bg4ihl17v-ats.iot.ap-northeast-1.amazonaws.com --cert led-device-01.cert.pem --key led-device-01.private.key --root-ca root-CA.crt --client-id led-device-01
 
 
